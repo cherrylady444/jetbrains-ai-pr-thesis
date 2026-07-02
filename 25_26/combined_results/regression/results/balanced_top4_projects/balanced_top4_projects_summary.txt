@@ -1,0 +1,39 @@
+BALANCED TOP-4 PROJECTS ANALYSIS
+================================
+
+Purpose:
+This analysis checks whether the merge-latency results change when focusing on the repositories with the most AI-assisted PRs and when using more balanced AI/human samples.
+
+Top repositories selected by AI PR count:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+
+AI/human balance in the top-4 unbalanced data:
+
+         total  ai  human
+repo                     
+ideavim    448  78    370
+ktor       735  41    694
+koog      1245  35   1210
+ring-ui   1047  22   1025
+
+Model summary table:
+
+                         sample  rows  ai_percent_effect  ai_percent_ci_low  ai_percent_ci_high  ai_p_value  r_squared
+             01_top4_unbalanced  3475          74.690384          23.253853          147.592505    0.001719   0.003435
+             01_top4_unbalanced  3475           9.258990         -22.272324           53.581423    0.610264   0.228724
+             01_top4_unbalanced  3475          36.677979          -3.548383           93.681252    0.078947   0.264640
+             01_top4_unbalanced  3475          34.990043          -5.380843           92.585860    0.097947   0.264702
+02_balanced_1to1_by_repo_random   352         131.288152          45.656289          267.263302    0.000379   0.035023
+02_balanced_1to1_by_repo_random   352          59.456377           2.993925          146.872192    0.036417   0.194357
+02_balanced_1to1_by_repo_random   352          63.960556           5.753475          154.205018    0.027106   0.210340
+02_balanced_1to1_by_repo_random   352          90.991770          18.996254          206.546255    0.007353   0.219985
+03_matched_1to1_by_repo_nearest   352          49.253602          -6.640271          138.610778    0.094340   0.007978
+03_matched_1to1_by_repo_nearest   352          33.089918         -13.674481          105.187603    0.195591   0.171091
+03_matched_1to1_by_repo_nearest   352          35.428918         -11.947892          108.297019    0.167375   0.203328
+03_matched_1to1_by_repo_nearest   352          38.454200         -10.062308          113.142734    0.139364   0.214606
+
+How to interpret this file:
+If the AI coefficient remains similar across the unbalanced top-4 sample, the random balanced sample, and the nearest-neighbour matched sample, the conclusion is more robust. If it changes substantially, then the AI result is sensitive to project selection and data balance.

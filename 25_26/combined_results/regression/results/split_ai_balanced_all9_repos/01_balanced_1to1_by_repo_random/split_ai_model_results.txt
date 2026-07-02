@@ -1,0 +1,118 @@
+01_BALANCED_1TO1_BY_REPO_RANDOM SPLIT-AI MERGE-LATENCY MODEL
+============================================================
+
+Repositories included:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+  - Exposed
+  - kotlin-web-site
+  - kotlinconf-app
+  - kotlin
+  - xodus-dnq
+
+Formula:
+log_merge_latency ~ ai_pr_author + ai_commit_level + log_patch_size + log_num_commits + log_contributor_experience + C(repo) + C(year_month)
+
+Rows used: 426
+Repositories: 9
+Time FE: year_month
+Covariance estimator: HC3 robust SE
+
+Split-AI coefficient interpretation:
+  ai_pr_author beta = 0.384516
+  ai_pr_author percent effect = 46.89%
+  ai_pr_author 95% CI = [-36.47%, 239.63%]
+  ai_pr_author p-value = 0.368573
+  ai_commit_level beta = 0.114591
+  ai_commit_level percent effect = 12.14%
+  ai_commit_level 95% CI = [-34.06%, 90.71%]
+  ai_commit_level p-value = 0.672332
+
+Combined AI/human balance by repository:
+                 total  ai  human
+repo                             
+ideavim            156  78     78
+ktor                82  41     41
+koog                70  35     35
+ring-ui             44  22     22
+Exposed             18   9      9
+kotlin-web-site     18   9      9
+kotlin              14   7      7
+kotlinconf-app      14   7      7
+xodus-dnq           10   5      5
+
+Split signal balance by repository:
+                 total  combined_ai  ai_pr_author  ai_commit_level  human
+repo                                                                     
+ideavim            156           78            64               78     78
+ktor                82           41             2               41     41
+koog                70           35             1               35     35
+ring-ui             44           22             0               22     22
+Exposed             18            9             1                9      9
+kotlin-web-site     18            9             0                9      9
+kotlin              14            7             0                7      7
+kotlinconf-app      14            7             4                6      7
+xodus-dnq           10            5             0                5      5
+
+Descriptive statistics by combined AI status:
+      n  mean_merge_latency_hours  median_merge_latency_hours  mean_patch_size  median_patch_size  mean_num_commits  median_num_commits  mean_contributor_experience  median_contributor_experience
+AI                                                                                                                                                                                                 
+0   213                121.214643                    6.806111       262.319249               34.0          2.220657                 1.0                    73.230047                           34.0
+1   213                182.784344                   33.980556       762.061033               45.0          7.079812                 2.0                    48.319249                           27.0
+
+Full regression output:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.310
+Model:                            OLS   Adj. R-squared:                  0.259
+Method:                 Least Squares   F-statistic:                     8.675
+Date:                Fri, 29 May 2026   Prob (F-statistic):           1.16e-27
+Time:                        12:12:34   Log-Likelihood:                -875.44
+No. Observations:                 426   AIC:                             1811.
+Df Residuals:                     396   BIC:                             1933.
+Df Model:                          29                                         
+Covariance Type:                  HC3                                         
+==============================================================================================
+                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------
+Intercept                      2.6636      0.931      2.861      0.004       0.839       4.488
+C(repo)[T.ideavim]            -1.0120      0.527     -1.922      0.055      -2.044       0.020
+C(repo)[T.koog]               -0.8467      0.499     -1.698      0.089      -1.824       0.131
+C(repo)[T.kotlin]              0.8082      0.585      1.382      0.167      -0.338       1.954
+C(repo)[T.kotlin-web-site]    -0.5468      0.766     -0.714      0.475      -2.048       0.954
+C(repo)[T.kotlinconf-app]     -0.6112      0.807     -0.758      0.449      -2.192       0.970
+C(repo)[T.ktor]               -0.0609      0.493     -0.123      0.902      -1.028       0.906
+C(repo)[T.ring-ui]            -0.4809      0.567     -0.848      0.396      -1.592       0.630
+C(repo)[T.xodus-dnq]          -1.0622      0.898     -1.182      0.237      -2.823       0.699
+C(year_month)[T.2025-02]      -0.2282      1.002     -0.228      0.820      -2.192       1.736
+C(year_month)[T.2025-03]       0.1436      1.047      0.137      0.891      -1.908       2.195
+C(year_month)[T.2025-04]      -1.0569      1.127     -0.938      0.348      -3.266       1.153
+C(year_month)[T.2025-05]      -0.2567      0.894     -0.287      0.774      -2.009       1.496
+C(year_month)[T.2025-06]      -1.2220      0.906     -1.349      0.177      -2.998       0.554
+C(year_month)[T.2025-07]      -0.6553      0.832     -0.788      0.431      -2.285       0.975
+C(year_month)[T.2025-08]       0.6052      0.911      0.664      0.506      -1.180       2.391
+C(year_month)[T.2025-09]       0.0178      0.952      0.019      0.985      -1.849       1.885
+C(year_month)[T.2025-10]       0.6091      0.828      0.736      0.462      -1.014       2.232
+C(year_month)[T.2025-11]       1.4014      0.912      1.536      0.125      -0.387       3.190
+C(year_month)[T.2025-12]       2.0456      0.940      2.176      0.030       0.203       3.888
+C(year_month)[T.2026-01]       0.6511      0.819      0.795      0.427      -0.955       2.257
+C(year_month)[T.2026-02]       0.3987      0.840      0.475      0.635      -1.248       2.045
+C(year_month)[T.2026-03]       0.4114      0.827      0.497      0.619      -1.210       2.032
+C(year_month)[T.2026-04]      -0.0491      0.827     -0.059      0.953      -1.670       1.572
+C(year_month)[T.2026-05]      -0.4431      0.849     -0.522      0.602      -2.107       1.221
+ai_pr_author                   0.3845      0.428      0.899      0.369      -0.454       1.223
+ai_commit_level                0.1146      0.271      0.423      0.672      -0.416       0.646
+log_patch_size                 0.2476      0.071      3.476      0.001       0.108       0.387
+log_num_commits                0.3979      0.246      1.620      0.105      -0.083       0.879
+log_contributor_experience    -0.3096      0.089     -3.460      0.001      -0.485      -0.134
+==============================================================================
+Omnibus:                        7.779   Durbin-Watson:                   1.817
+Prob(Omnibus):                  0.020   Jarque-Bera (JB):                7.012
+Skew:                           0.253   Prob(JB):                       0.0300
+Kurtosis:                       2.627   Cond. No.                         185.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

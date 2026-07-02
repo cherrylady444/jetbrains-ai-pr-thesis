@@ -1,0 +1,95 @@
+02_MATCHED_1TO1_BY_REPO_NEAREST SPLIT-AI MERGE-LATENCY MODEL
+============================================================
+
+Repositories included:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+
+Formula:
+log_merge_latency ~ ai_pr_author + ai_commit_level + log_patch_size + log_num_commits + log_contributor_experience + C(repo) + C(year_month)
+
+Rows used: 352
+Repositories: 4
+Time FE: year_month
+Covariance estimator: HC3 robust SE
+
+Split-AI coefficient interpretation:
+  ai_pr_author beta = 0.825383
+  ai_pr_author percent effect = 128.28%
+  ai_pr_author 95% CI = [-8.91%, 472.06%]
+  ai_pr_author p-value = 0.0782538
+  ai_commit_level beta = -0.155413
+  ai_commit_level percent effect = -14.39%
+  ai_commit_level 95% CI = [-50.00%, 46.56%]
+  ai_commit_level p-value = 0.571037
+
+Combined AI/human balance by repository:
+         total  ai  human
+repo                     
+ideavim    156  78     78
+ktor        82  41     41
+koog        70  35     35
+ring-ui     44  22     22
+
+Split signal balance by repository:
+         total  combined_ai  ai_pr_author  ai_commit_level  human
+repo                                                             
+ideavim    156           78            64               78     78
+ktor        82           41             2               41     41
+koog        70           35             1               35     35
+ring-ui     44           22             0               22     22
+
+Descriptive statistics by combined AI status:
+      n  mean_merge_latency_hours  median_merge_latency_hours  mean_patch_size  median_patch_size  mean_num_commits  median_num_commits  mean_contributor_experience  median_contributor_experience
+AI                                                                                                                                                                                                 
+0   176                153.295461                   23.360417       548.267045               49.5          3.994318                 2.0                    50.744318                           35.0
+1   176                183.176424                   27.421528       565.460227               42.5          4.772727                 1.0                    51.721591                           29.0
+
+Full regression output:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.289
+Model:                            OLS   Adj. R-squared:                  0.244
+Method:                 Least Squares   F-statistic:                     9.835
+Date:                Fri, 29 May 2026   Prob (F-statistic):           2.59e-24
+Time:                        12:13:09   Log-Likelihood:                -721.89
+No. Observations:                 352   AIC:                             1488.
+Df Residuals:                     330   BIC:                             1573.
+Df Model:                          21                                         
+Covariance Type:                  HC3                                         
+==============================================================================================
+                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------
+Intercept                     -0.1876      2.434     -0.077      0.939      -4.958       4.583
+C(repo)[T.koog]                0.9542      0.409      2.332      0.020       0.152       1.756
+C(repo)[T.ktor]                1.4901      0.396      3.762      0.000       0.714       2.266
+C(repo)[T.ring-ui]             0.7167      0.483      1.482      0.138      -0.231       1.664
+C(year_month)[T.2025-05]       1.6987      2.536      0.670      0.503      -3.273       6.670
+C(year_month)[T.2025-06]       1.7644      2.673      0.660      0.509      -3.475       7.004
+C(year_month)[T.2025-07]       3.7732      2.629      1.435      0.151      -1.379       8.925
+C(year_month)[T.2025-08]       2.5424      2.553      0.996      0.319      -2.461       7.546
+C(year_month)[T.2025-09]       2.8331      2.495      1.135      0.256      -2.057       7.724
+C(year_month)[T.2025-10]       2.6296      2.471      1.064      0.287      -2.213       7.473
+C(year_month)[T.2025-11]       3.2126      2.477      1.297      0.195      -1.643       8.068
+C(year_month)[T.2025-12]       3.4181      2.462      1.389      0.165      -1.406       8.243
+C(year_month)[T.2026-01]       3.1144      2.454      1.269      0.204      -1.696       7.925
+C(year_month)[T.2026-02]       2.5399      2.459      1.033      0.302      -2.280       7.360
+C(year_month)[T.2026-03]       2.3829      2.442      0.976      0.329      -2.404       7.170
+C(year_month)[T.2026-04]       1.8344      2.478      0.740      0.459      -3.022       6.691
+C(year_month)[T.2026-05]       1.8386      2.471      0.744      0.457      -3.005       6.683
+ai_pr_author                   0.8254      0.469      1.761      0.078      -0.093       1.744
+ai_commit_level               -0.1554      0.274     -0.567      0.571      -0.693       0.382
+log_patch_size                 0.1867      0.092      2.020      0.043       0.006       0.368
+log_num_commits                0.3109      0.257      1.208      0.227      -0.193       0.815
+log_contributor_experience    -0.3165      0.099     -3.190      0.001      -0.511      -0.122
+==============================================================================
+Omnibus:                        3.540   Durbin-Watson:                   1.971
+Prob(Omnibus):                  0.170   Jarque-Bera (JB):                2.875
+Skew:                           0.109   Prob(JB):                        0.238
+Kurtosis:                       2.614   Cond. No.                         303.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

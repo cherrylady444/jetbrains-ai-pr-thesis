@@ -1,0 +1,3 @@
+pair_group,pair_id,treatment,pr_number,matched_pr,sonar_project_key,error
+ai_slower,6,HUMAN,1561,1363,ideavim-pair-6-human-pr-1561,No analyzable Kotlin files found for this PR.
+ai_slower,9,HUMAN,1269,1360,ideavim-pair-9-human-pr-1269,No analyzable Kotlin files found for this PR.

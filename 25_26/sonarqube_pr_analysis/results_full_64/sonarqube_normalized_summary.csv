@@ -1,0 +1,3 @@
+treatment,analyzable_prs,mean_code_smells,median_code_smells,mean_code_smells_per_100_loc,median_code_smells_per_100_loc,mean_ncloc,median_ncloc
+AI,62,5.29,7.0,0.956,0.295,294.829,141.0
+HUMAN,52,2.577,0.5,0.8,0.45,321.884,181.0

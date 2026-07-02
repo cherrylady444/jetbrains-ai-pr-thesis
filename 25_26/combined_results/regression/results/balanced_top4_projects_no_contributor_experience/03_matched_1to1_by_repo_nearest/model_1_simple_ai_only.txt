@@ -1,0 +1,41 @@
+03_matched_1to1_by_repo_nearest
+===============================
+
+Model: model_1_simple_ai_only
+Formula:
+log_merge_latency ~ AI
+
+Rows used: 352
+Covariance estimator: HC3 robust standard errors
+
+AI coefficient interpretation:
+  beta_AI = 0.538510
+  approximate percent effect = 71.35%
+  95% CI in percent terms = [6.96%, 174.50%]
+  p-value = 0.0251169
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.014
+Model:                            OLS   Adj. R-squared:                  0.011
+Method:                 Least Squares   F-statistic:                     5.016
+Date:                Tue, 26 May 2026   Prob (F-statistic):             0.0257
+Time:                        00:19:31   Log-Likelihood:                -783.78
+No. Observations:                 352   AIC:                             1572.
+Df Residuals:                     350   BIC:                             1579.
+Df Model:                           1                                         
+Covariance Type:                  HC3                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      2.6673      0.166     16.098      0.000       2.343       2.992
+AI             0.5385      0.240      2.240      0.025       0.067       1.010
+==============================================================================
+Omnibus:                      138.049   Durbin-Watson:                   1.439
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               22.434
+Skew:                           0.247   Prob(JB):                     1.34e-05
+Kurtosis:                       1.866   Cond. No.                         2.62
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

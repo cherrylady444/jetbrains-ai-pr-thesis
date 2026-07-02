@@ -1,0 +1,70 @@
+00_UNBALANCED_REFERENCE MERGE-LATENCY MODEL
+===========================================
+
+Repositories included:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+
+Formula:
+log_merge_latency ~ AI + log_patch_size + log_num_commits + log_contributor_experience + C(repo) + C(year)
+
+Rows used: 3,475
+Repositories: 4
+Time FE: year
+Covariance estimator: HC3 robust SE
+
+AI coefficient interpretation:
+  beta_AI = 0.380128
+  Approximate percent effect = 46.25%
+  95% CI in percent terms = [2.42%, 108.83%]
+  p-value = 0.0364735
+
+AI/human balance by repository:
+         total  ai  human
+repo                     
+ideavim    448  78    370
+ktor       735  41    694
+koog      1245  35   1210
+ring-ui   1047  22   1025
+
+Descriptive statistics by AI status:
+       n  mean_merge_latency_hours  median_merge_latency_hours  mean_patch_size  median_patch_size  mean_num_commits  median_num_commits  mean_contributor_experience  median_contributor_experience
+AI                                                                                                                                                                                                  
+0   3299                108.773926                   14.281944       539.493180               46.0          2.493180                 1.0                   124.754471                           42.0
+1    176                183.176424                   27.421528       565.460227               42.5          4.772727                 1.0                    51.721591                           29.0
+
+Full regression output:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.234
+Model:                            OLS   Adj. R-squared:                  0.232
+Method:                 Least Squares   F-statistic:                     136.7
+Date:                Fri, 29 May 2026   Prob (F-statistic):          5.36e-200
+Time:                        12:34:01   Log-Likelihood:                -7023.9
+No. Observations:                3475   AIC:                         1.407e+04
+Df Residuals:                    3466   BIC:                         1.412e+04
+Df Model:                           8                                         
+Covariance Type:                  HC3                                         
+==============================================================================================
+                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------
+Intercept                      1.1546      0.147      7.834      0.000       0.866       1.443
+C(repo)[T.koog]                0.7525      0.109      6.903      0.000       0.539       0.966
+C(repo)[T.ktor]                1.4692      0.116     12.677      0.000       1.242       1.696
+C(repo)[T.ring-ui]             0.4083      0.114      3.581      0.000       0.185       0.632
+C(year)[T.2026]                0.1948      0.077      2.538      0.011       0.044       0.345
+AI                             0.3801      0.182      2.092      0.036       0.024       0.736
+log_patch_size                 0.1364      0.020      6.743      0.000       0.097       0.176
+log_num_commits                0.8032      0.076     10.576      0.000       0.654       0.952
+log_contributor_experience    -0.1782      0.022     -7.949      0.000      -0.222      -0.134
+==============================================================================
+Omnibus:                      166.452   Durbin-Watson:                   1.391
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              169.876
+Skew:                           0.506   Prob(JB):                     1.29e-37
+Kurtosis:                       2.612   Cond. No.                         37.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

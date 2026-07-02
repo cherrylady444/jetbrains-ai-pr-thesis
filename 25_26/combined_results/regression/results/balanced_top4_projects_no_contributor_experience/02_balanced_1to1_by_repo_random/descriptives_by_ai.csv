@@ -1,0 +1,3 @@
+AI,n,mean_merge_latency_hours,median_merge_latency_hours,mean_patch_size,median_patch_size,mean_num_commits,median_num_commits,mean_changed_files,median_changed_files
+0,176,90.9304797979798,4.679166666666666,480.9375,36.5,3.625,1.0,8.795454545454545,2.0
+1,176,183.1764236111111,27.42152777777778,565.4602272727273,42.5,4.7727272727272725,1.0,12.232954545454545,2.0

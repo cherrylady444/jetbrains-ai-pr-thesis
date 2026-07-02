@@ -1,0 +1,10 @@
+BALANCED STRICT AI-AUTHOR MERGE-LATENCY ANALYSIS
+=================================================
+
+Time FE: year
+Balancing methods: unbalanced reference, 1:1 random by repo, 1:1 nearest-neighbour by repo.
+
+                         sample  rows  repos  ai_author_prs  human_prs  ai_author_percent_effect  ai_author_percent_ci_low  ai_author_percent_ci_high  ai_author_p_value  r_squared                                                                                                 formula
+        00_unbalanced_reference   448      1             64        384                275.778957                112.506360                 564.496931           0.000005   0.420435 log_merge_latency ~ AI_AUTHOR + log_patch_size + log_num_commits + log_contributor_experience + C(year)
+01_balanced_1to1_by_repo_random   128      1             64         64                522.806563                164.726911                1365.238320           0.000028   0.280920 log_merge_latency ~ AI_AUTHOR + log_patch_size + log_num_commits + log_contributor_experience + C(year)
+02_matched_1to1_by_repo_nearest   128      1             64         64                146.238367                 24.498302                 387.021368           0.009607   0.269858 log_merge_latency ~ AI_AUTHOR + log_patch_size + log_num_commits + log_contributor_experience + C(year)

@@ -1,0 +1,47 @@
+BALANCED ALL-9 REPOSITORIES MERGE-LATENCY ANALYSIS
+==================================================
+
+Purpose:
+This analysis checks whether the same merge-latency regression changes when the data is balanced.
+
+Balancing strategies:
+  00_unbalanced_reference: all usable PRs in the selected repositories; included only for comparison.
+  01_balanced_1to1_by_repo_random: all AI PRs plus the same number of randomly selected human PRs within each repository.
+  02_matched_1to1_by_repo_nearest: all AI PRs plus one nearest human PR from the same repository, matched on patch size, commits, contributor experience, and month.
+
+Repositories included:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+  - Exposed
+  - kotlin-web-site
+  - kotlinconf-app
+  - kotlin
+  - xodus-dnq
+
+AI/human balance before balancing:
+
+                 total  ai  human
+repo                             
+ideavim            448  78    370
+ktor               735  41    694
+koog              1245  35   1210
+ring-ui           1047  22   1025
+Exposed            380   9    371
+kotlin-web-site    814   9    805
+kotlin             346   7    339
+kotlinconf-app     338   7    331
+xodus-dnq           60   5     55
+
+Model summary table:
+
+                         sample  rows  repos  ai_rows  human_rows   ai_beta  ai_percent_effect  ai_percent_ci_low  ai_percent_ci_high  ai_p_value  r_squared    time_fe    covariance
+        00_unbalanced_reference  5413      9      213        5200  0.114294          12.108133         -18.207292           53.659584    0.477378   0.289952 year_month HC3 robust SE
+01_balanced_1to1_by_repo_random   426      9      213         213  0.224924          25.222712         -20.292930           96.729444    0.329121   0.307374 year_month HC3 robust SE
+02_matched_1to1_by_repo_nearest   426      9      213         213 -0.004887          -0.487493         -33.149262           48.132082    0.980792   0.322832 year_month HC3 robust SE
+
+How to interpret this file:
+If the AI coefficient remains similar across random balancing and nearest-neighbour matching, the balanced result is more stable.
+If the random-balanced result is significant but the nearest-neighbour result is not, then the result is sensitive to which human PRs are used as controls.
+The nearest-neighbour matched sample is usually more informative than random downsampling because it compares AI PRs with more similar human PRs.

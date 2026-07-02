@@ -1,0 +1,76 @@
+02_MATCHED_1TO1_BY_REPO_NEAREST STRICT AI-AUTHOR MERGE-LATENCY MODEL
+====================================================================
+
+Formula:
+log_merge_latency ~ AI_AUTHOR + log_patch_size + log_num_commits + log_contributor_experience + C(repo) + C(year)
+
+Rows used: 172
+Repositories: 10
+Time FE: year
+Covariance estimator: HC3 robust SE
+
+AI-author coefficient interpretation:
+  beta_AI_AUTHOR = 0.241795
+  Approximate percent effect = 27.35%
+  95% CI in percent terms = [-34.29%, 146.83%]
+  p-value = 0.473895
+
+AI-author/human balance by repository:
+                  total  ai_author  human
+repo                                     
+ideavim             128         64     64
+kotlin-web-site      10          5      5
+kotlinconf-app        8          4      4
+ring-ui               6          3      3
+lets-plot-kotlin      6          3      3
+ktor                  4          2      2
+lincheck              4          2      2
+Exposed               2          1      1
+intellij-scala        2          1      1
+koog                  2          1      1
+
+Descriptive statistics by AI-author status:
+            n  mean_merge_latency_hours  median_merge_latency_hours  mean_patch_size  median_patch_size  mean_num_commits  median_num_commits  mean_contributor_experience  median_contributor_experience
+AI_AUTHOR                                                                                                                                                                                                
+0          86                114.888870                    0.983333       194.883721               15.5          1.511628                 1.0                    30.930233                           21.5
+1          86                 92.648643                   11.349444       128.034884               13.0          1.674419                 1.0                    21.686047                           18.5
+
+Full regression output:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.254
+Model:                            OLS   Adj. R-squared:                  0.187
+Method:                 Least Squares   F-statistic:                     4.465
+Date:                Fri, 29 May 2026   Prob (F-statistic):           1.03e-06
+Time:                        00:10:41   Log-Likelihood:                -351.67
+No. Observations:                 172   AIC:                             733.3
+Df Residuals:                     157   BIC:                             780.5
+Df Model:                          14                                         
+Covariance Type:                  HC3                                         
+===============================================================================================
+                                  coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------
+Intercept                      -0.6796      3.573     -0.190      0.849      -7.682       6.323
+C(repo)[T.ideavim]              2.0323      3.477      0.584      0.559      -4.783       8.848
+C(repo)[T.intellij-scala]       1.1690      5.290      0.221      0.825      -9.200      11.538
+C(repo)[T.koog]                -0.6197      3.865     -0.160      0.873      -8.195       6.956
+C(repo)[T.kotlin-web-site]      1.6605      3.550      0.468      0.640      -5.297       8.618
+C(repo)[T.kotlinconf-app]       1.0922      3.549      0.308      0.758      -5.864       8.049
+C(repo)[T.ktor]                 2.0690      3.603      0.574      0.566      -4.993       9.130
+C(repo)[T.lets-plot-kotlin]    -3.7491      3.611     -1.038      0.299     -10.826       3.328
+C(repo)[T.lincheck]             1.0131      3.878      0.261      0.794      -6.587       8.613
+C(repo)[T.ring-ui]              0.8322      3.451      0.241      0.809      -5.932       7.597
+C(year)[T.2026]                -1.5520      0.468     -3.318      0.001      -2.469      -0.635
+AI_AUTHOR                       0.2418      0.338      0.716      0.474      -0.420       0.904
+log_patch_size                  0.3652      0.133      2.747      0.006       0.105       0.626
+log_num_commits                 1.4063      0.966      1.457      0.145      -0.486       3.299
+log_contributor_experience     -0.0531      0.218     -0.243      0.808      -0.481       0.375
+==============================================================================
+Omnibus:                       11.904   Durbin-Watson:                   1.528
+Prob(Omnibus):                  0.003   Jarque-Bera (JB):                6.587
+Skew:                           0.297   Prob(JB):                       0.0371
+Kurtosis:                       2.247   Cond. No.                         130.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

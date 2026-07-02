@@ -1,0 +1,48 @@
+03_matched_1to1_by_repo_nearest
+===============================
+
+Model: model_4_adjusted_repo_year_fe
+Formula:
+log_merge_latency ~ AI + log_patch_size + log_num_commits + log_contributor_experience + C(repo) + C(year)
+
+Rows used: 352
+Covariance estimator: HC3 robust standard errors
+
+AI coefficient interpretation:
+  beta_AI = 0.325369
+  approximate percent effect = 38.45%
+  95% CI in percent terms = [-10.06%, 113.14%]
+  p-value = 0.139364
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.215
+Model:                            OLS   Adj. R-squared:                  0.196
+Method:                 Least Squares   F-statistic:                     12.31
+Date:                Tue, 26 May 2026   Prob (F-statistic):           1.63e-15
+Time:                        00:01:53   Log-Likelihood:                -741.12
+No. Observations:                 352   AIC:                             1500.
+Df Residuals:                     343   BIC:                             1535.
+Df Model:                           8                                         
+Covariance Type:                  HC3                                         
+==============================================================================================
+                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------
+Intercept                      3.1012      0.603      5.140      0.000       1.919       4.284
+C(repo)[T.koog]                0.6289      0.433      1.452      0.146      -0.220       1.478
+C(repo)[T.ktor]                1.3116      0.366      3.586      0.000       0.595       2.029
+C(repo)[T.ring-ui]             0.5427      0.437      1.242      0.214      -0.313       1.399
+C(year)[T.2026]               -0.5436      0.250     -2.174      0.030      -1.034      -0.054
+AI                             0.3254      0.220      1.478      0.139      -0.106       0.757
+log_patch_size                 0.1326      0.106      1.250      0.211      -0.075       0.340
+log_num_commits                0.2501      0.249      1.002      0.316      -0.239       0.739
+log_contributor_experience    -0.3096      0.109     -2.833      0.005      -0.524      -0.095
+==============================================================================
+Omnibus:                       12.816   Durbin-Watson:                   1.755
+Prob(Omnibus):                  0.002   Jarque-Bera (JB):                7.801
+Skew:                           0.204   Prob(JB):                       0.0202
+Kurtosis:                       2.395   Cond. No.                         31.4
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

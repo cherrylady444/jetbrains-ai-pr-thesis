@@ -1,0 +1,9 @@
+figure,use_in_slide,message
+01_data_pipeline.png,Methodology,Shows the full reproducible pipeline from GitHub PRs to regression results.
+02_ai_assisted_prs_by_repo.png,Data scope / AI distribution,Shows that AI-assisted PRs are concentrated in specific repositories.
+03_ai_signal_composition.png,AI detection logic,Explains how PRs are classified through AI-author and/or commit-level evidence.
+04_monthly_ai_assisted_trend.png,Motivation / data overview,Shows how traceable AI-assisted PRs appear over time in the final 2025–2026 window.
+05_balancing_effect.png,Balancing and matching,Shows why balancing is needed and how matching creates equal AI/human samples.
+06_combined_ai_regression_effects.png,Main regression results,Shows that the combined AI effect is not statistically robust.
+07_split_ai_signal_regression_effects.png,Split AI signal results,Shows that AI-author and commit-level AI signals behave differently.
+08_ai_author_all_vs_ideavim.png,Strict AI-author / ideavim result,Shows the stronger repository-specific ideavim AI-author effect.

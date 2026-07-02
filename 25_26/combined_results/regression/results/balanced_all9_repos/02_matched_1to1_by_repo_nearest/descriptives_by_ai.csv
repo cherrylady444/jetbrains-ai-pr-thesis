@@ -1,0 +1,3 @@
+AI,n,mean_merge_latency_hours,median_merge_latency_hours,mean_patch_size,median_patch_size,mean_num_commits,median_num_commits,mean_contributor_experience,median_contributor_experience
+0,213,201.09462571726655,29.125833333333333,529.3380281690141,53.0,3.976525821596244,2.0,48.35680751173709,33.0
+1,213,182.7843440271257,33.980555555555554,762.0610328638497,45.0,7.07981220657277,2.0,48.31924882629108,27.0

@@ -1,0 +1,37 @@
+BALANCED TOP-4 REPOSITORIES MERGE-LATENCY ANALYSIS
+==================================================
+
+Purpose:
+This analysis checks whether the same merge-latency regression changes when the data is balanced.
+
+Balancing strategies:
+  00_unbalanced_reference: all usable PRs in the selected repositories; included only for comparison.
+  01_balanced_1to1_by_repo_random: all AI PRs plus the same number of randomly selected human PRs within each repository.
+  02_matched_1to1_by_repo_nearest: all AI PRs plus one nearest human PR from the same repository, matched on patch size, commits, contributor experience, and month.
+
+Repositories included:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+
+AI/human balance before balancing:
+
+         total  ai  human
+repo                     
+ideavim    448  78    370
+ktor       735  41    694
+koog      1245  35   1210
+ring-ui   1047  22   1025
+
+Model summary table:
+
+                         sample  rows  repos  ai_rows  human_rows  ai_beta  ai_percent_effect  ai_percent_ci_low  ai_percent_ci_high  ai_p_value  r_squared    time_fe    covariance
+        00_unbalanced_reference  3475      4      176        3299 0.117318          12.447653         -20.269303           58.589794    0.503655   0.301114 year_month HC3 robust SE
+01_balanced_1to1_by_repo_random   352      4      176         176 0.218208          24.384536         -25.488739          107.639926    0.403935   0.251276 year_month HC3 robust SE
+02_matched_1to1_by_repo_nearest   352      4      176         176 0.131649          14.070779         -26.871433           77.935151    0.561673   0.280992 year_month HC3 robust SE
+
+How to interpret this file:
+If the AI coefficient remains similar across random balancing and nearest-neighbour matching, the balanced result is more stable.
+If the random-balanced result is significant but the nearest-neighbour result is not, then the result is sensitive to which human PRs are used as controls.
+The nearest-neighbour matched sample is usually more informative than random downsampling because it compares AI PRs with more similar human PRs.

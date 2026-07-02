@@ -1,0 +1,43 @@
+02_balanced_1to1_by_repo_random
+===============================
+
+Model: model_2_adjusted_controls
+Formula:
+log_merge_latency ~ AI + log_patch_size + log_num_commits
+
+Rows used: 352
+Covariance estimator: HC3 robust standard errors
+
+AI coefficient interpretation:
+  beta_AI = 0.680279
+  approximate percent effect = 97.44%
+  95% CI in percent terms = [27.33%, 206.16%]
+  p-value = 0.00236892
+
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.140
+Model:                            OLS   Adj. R-squared:                  0.133
+Method:                 Least Squares   F-statistic:                     12.46
+Date:                Tue, 26 May 2026   Prob (F-statistic):           9.34e-08
+Time:                        00:19:31   Log-Likelihood:                -756.84
+No. Observations:                 352   AIC:                             1522.
+Df Residuals:                     348   BIC:                             1537.
+Df Model:                           3                                         
+Covariance Type:                  HC3                                         
+===================================================================================
+                      coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------
+Intercept           1.1507      0.288      3.994      0.000       0.586       1.715
+AI                  0.6803      0.224      3.040      0.002       0.242       1.119
+log_patch_size      0.1081      0.073      1.487      0.137      -0.034       0.251
+log_num_commits     0.7468      0.242      3.081      0.002       0.272       1.222
+==============================================================================
+Omnibus:                       22.199   Durbin-Watson:                   1.754
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               11.817
+Skew:                           0.270   Prob(JB):                      0.00272
+Kurtosis:                       2.283   Cond. No.                         12.5
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

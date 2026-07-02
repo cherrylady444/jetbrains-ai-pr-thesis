@@ -1,0 +1,18 @@
+GitHub PR enrichment audit
+==========================
+
+Input: /mnt/d/Ana/UNI/3rdYear/Thesis/Code/V6/25_26/combined_V2/data_all_repos/all_repos_ai_assisted_prs_2025_2026_base.csv
+Output: /mnt/d/Ana/UNI/3rdYear/Thesis/Code/V6/25_26/combined_V2/data_all_repos/all_repos_ai_assisted_prs_2025_2026_enriched.csv
+Owner: JetBrains
+Rows input: 6298
+Rows output: 6298
+Processed this run: 1052
+Skipped (already done): 5246
+Failed (this run): 0
+
+Missing essential fields in output:
+additions      0
+deletions      0
+patch_size     0
+num_commits    0
+dtype: int64

@@ -1,0 +1,47 @@
+SPLIT-AI BALANCED ALL-9 REPOSITORIES MERGE-LATENCY ANALYSIS
+===========================================================
+
+Purpose:
+This analysis checks whether the split-AI regression changes when the data is balanced. The sample is balanced using the combined AI indicator, while the regression separates ai_pr_author and ai_commit_level.
+
+Balancing strategies:
+  00_unbalanced_reference: all usable PRs in the selected repositories; included only for comparison.
+  01_balanced_1to1_by_repo_random: all AI PRs plus the same number of randomly selected human PRs within each repository.
+  02_matched_1to1_by_repo_nearest: all AI PRs plus one nearest human PR from the same repository, matched on patch size, commits, contributor experience, and month.
+
+Repositories included:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+  - Exposed
+  - kotlin-web-site
+  - kotlinconf-app
+  - kotlin
+  - xodus-dnq
+
+Combined AI/human balance before balancing:
+
+                 total  ai  human
+repo                             
+ideavim            448  78    370
+ktor               735  41    694
+koog              1245  35   1210
+ring-ui           1047  22   1025
+Exposed            380   9    371
+kotlin-web-site    814   9    805
+kotlin             346   7    339
+kotlinconf-app     338   7    331
+xodus-dnq           60   5     55
+
+Model summary table:
+
+                         sample  rows  repos  combined_ai_rows  human_rows  ai_pr_author_rows  ai_commit_level_rows  ai_pr_author_beta  ai_pr_author_percent_effect  ai_pr_author_percent_ci_low  ai_pr_author_percent_ci_high  ai_pr_author_p_value  ai_commit_level_beta  ai_commit_level_percent_effect  ai_commit_level_percent_ci_low  ai_commit_level_percent_ci_high  ai_commit_level_p_value  r_squared    time_fe    covariance
+        00_unbalanced_reference  5413      9               213        5200                 72                   212           0.772119                   116.434804                     9.973829                    325.956110              0.025405             -0.106688                      -10.119412                      -38.197640                        30.715398                 0.576641   0.291062 year_month HC3 robust SE
+01_balanced_1to1_by_repo_random   426      9               213         213                 72                   212           0.384516                    46.890303                   -36.469605                    239.628946              0.368573              0.114591                       12.141472                      -34.060185                        90.714970                 0.672332   0.309663 year_month HC3 robust SE
+02_matched_1to1_by_repo_nearest   426      9               213         213                 72                   212           0.537309                    71.139555                   -27.728239                    305.258522              0.221845             -0.156142                      -14.456197                      -46.059990                        35.664457                 0.506934   0.326220 year_month HC3 robust SE
+
+How to interpret this file:
+If the ai_pr_author and ai_commit_level coefficients remain similar across random balancing and nearest-neighbour matching, the split-AI result is more stable.
+If the random-balanced result is significant but the nearest-neighbour result is not, then the result is sensitive to which human PRs are used as controls.
+The nearest-neighbour matched sample is usually more informative than random downsampling because it compares AI PRs with more similar human PRs.

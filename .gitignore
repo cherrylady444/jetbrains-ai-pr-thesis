@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local credentials and environment files
+.env
+*.env
+*.token
+*.key
+secrets.*
+
+# Runtime logs and scanner logs
+*.log
+logs/
+**/logs/
+
+# Local cloned repositories and tool caches
+ideavim/
+repos/
+.sonar/
+scannerwork/
+.scannerwork/
+
+# Raw/resumability caches that can contain personal commit identities or local execution state
+24_26/combined_results/data_all_repos/all_repos_pr_commit_links_2024_2026.csv
+24_26/combined_results/data_all_repos/step2_progress.csv

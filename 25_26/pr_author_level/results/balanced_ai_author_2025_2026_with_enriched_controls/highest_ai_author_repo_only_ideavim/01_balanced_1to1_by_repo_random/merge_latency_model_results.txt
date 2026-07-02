@@ -1,0 +1,58 @@
+01_BALANCED_1TO1_BY_REPO_RANDOM STRICT AI-AUTHOR MERGE-LATENCY MODEL
+====================================================================
+
+Formula:
+log_merge_latency ~ AI_AUTHOR + log_patch_size + log_num_commits + log_contributor_experience + C(year)
+
+Rows used: 128
+Repositories: 1
+Time FE: year
+Covariance estimator: HC3 robust SE
+
+AI-author coefficient interpretation:
+  beta_AI_AUTHOR = 1.829066
+  Approximate percent effect = 522.81%
+  95% CI in percent terms = [164.73%, 1365.24%]
+  p-value = 2.78664e-05
+
+AI-author/human balance by repository:
+         total  ai_author  human
+repo                            
+ideavim    128         64     64
+
+Descriptive statistics by AI-author status:
+            n  mean_merge_latency_hours  median_merge_latency_hours  mean_patch_size  median_patch_size  mean_num_commits  median_num_commits  mean_contributor_experience  median_contributor_experience
+AI_AUTHOR                                                                                                                                                                                                
+0          64                 35.424154                    0.534722       325.859375               16.5          2.687500                 1.0                    61.328125                           53.0
+1          64                 88.972465                   23.928194        14.859375               10.5          1.140625                 1.0                    28.765625                           29.5
+
+Full regression output:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.281
+Model:                            OLS   Adj. R-squared:                  0.251
+Method:                 Least Squares   F-statistic:                     14.22
+Date:                Fri, 29 May 2026   Prob (F-statistic):           5.88e-11
+Time:                        00:10:41   Log-Likelihood:                -254.88
+No. Observations:                 128   AIC:                             521.8
+Df Residuals:                     122   BIC:                             538.9
+Df Model:                           5                                         
+Covariance Type:                  HC3                                         
+==============================================================================================
+                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------
+Intercept                     -0.0435      1.189     -0.037      0.971      -2.373       2.286
+C(year)[T.2026]               -1.1276      0.490     -2.303      0.021      -2.087      -0.168
+AI_AUTHOR                      1.8291      0.437      4.190      0.000       0.974       2.685
+log_patch_size                 0.2991      0.145      2.064      0.039       0.015       0.583
+log_num_commits                0.8644      0.405      2.134      0.033       0.071       1.658
+log_contributor_experience     0.1003      0.294      0.341      0.733      -0.476       0.677
+==============================================================================
+Omnibus:                        4.941   Durbin-Watson:                   1.533
+Prob(Omnibus):                  0.085   Jarque-Bera (JB):                5.038
+Skew:                           0.469   Prob(JB):                       0.0805
+Kurtosis:                       2.744   Cond. No.                         29.8
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)

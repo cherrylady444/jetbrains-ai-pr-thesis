@@ -1,0 +1,7 @@
+repo,ai_coauthored_commits,ai_names
+Exposed,5,"Claude Opus 4.6 <noreply@anthropic.com>, Copilot <175728472+Copilot@users.noreply.github.com>, Copilot <198982749+Copilot@users.noreply.github.com>, jetbrains-junie[bot] <201638009+jetbrains-junie[bot]@users.noreply.github.com>"
+ideavim,338,"Claude <noreply@anthropic.com>, Claude Opus 4.5 <noreply@anthropic.com>, Claude Opus 4.6 (1M context) <noreply@anthropic.com>, Claude Opus 4.6 <noreply@anthropic.com>, Claude Opus 4.7 (1M context) <noreply@anthropic.com>, Claude Sonnet 4.5 <noreply@anthropic.com>, Claude Sonnet 4.6 <noreply@anthropic.com>"
+intellij-community,10,"Claude <noreply@anthropic.com>, Claude Opus 4.6 (1M context) <noreply@anthropic.com>, Claude Sonnet 4.5 <noreply@anthropic.com>, Claude Sonnet 4.6 (1M context) <noreply@anthropic.com>"
+kotlin,197,"Claude Haiku 4.5 <noreply@anthropic.com>, Claude Opus 4.5 <noreply@anthropic.com>, Claude Opus 4.6 (1M context) <noreply@anthropic.com>, Claude Opus 4.6 <noreply@anthropic.com>, Claude Opus 4.7 (1M context) <noreply@anthropic.com>, Claude Sonnet 4.6 <noreply@anthropic.com>"
+ktor,34,"Claude Opus 4.6 (1M context) <noreply@anthropic.com>, Claude Opus 4.6 <noreply@anthropic.com>, Claude Opus 4.7 (1M context) <noreply@anthropic.com>, Claude Sonnet 4.6 <noreply@anthropic.com>, Copilot <175728472+Copilot@users.noreply.github.com>, jetbrains-junie[bot] <jetbrains-junie[bot]@users.noreply.github.com>"
+lets-plot,1,Claude Opus 4.6 (1M context) <noreply@anthropic.com>

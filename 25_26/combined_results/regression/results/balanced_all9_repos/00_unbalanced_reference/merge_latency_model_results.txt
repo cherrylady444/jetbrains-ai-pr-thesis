@@ -1,0 +1,100 @@
+00_UNBALANCED_REFERENCE MERGE-LATENCY MODEL
+===========================================
+
+Repositories included:
+  - ideavim
+  - ktor
+  - koog
+  - ring-ui
+  - Exposed
+  - kotlin-web-site
+  - kotlinconf-app
+  - kotlin
+  - xodus-dnq
+
+Formula:
+log_merge_latency ~ AI + log_patch_size + log_num_commits + log_contributor_experience + C(repo) + C(year_month)
+
+Rows used: 5,413
+Repositories: 9
+Time FE: year_month
+Covariance estimator: HC3 robust SE
+
+AI coefficient interpretation:
+  beta_AI = 0.114294
+  Approximate percent effect = 12.11%
+  95% CI in percent terms = [-18.21%, 53.66%]
+  p-value = 0.477378
+
+AI/human balance by repository:
+                 total  ai  human
+repo                             
+ideavim            448  78    370
+ktor               735  41    694
+koog              1245  35   1210
+ring-ui           1047  22   1025
+Exposed            380   9    371
+kotlin-web-site    814   9    805
+kotlin             346   7    339
+kotlinconf-app     338   7    331
+xodus-dnq           60   5     55
+
+Descriptive statistics by AI status:
+       n  mean_merge_latency_hours  median_merge_latency_hours  mean_patch_size  median_patch_size  mean_num_commits  median_num_commits  mean_contributor_experience  median_contributor_experience
+AI                                                                                                                                                                                                  
+0   5200                130.517233                   20.788750       995.904231               40.0          2.686346                 1.0                    94.431923                           32.0
+1    213                182.784344                   33.980556       762.061033               45.0          7.079812                 2.0                    48.319249                           27.0
+
+Full regression output:
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      log_merge_latency   R-squared:                       0.290
+Model:                            OLS   Adj. R-squared:                  0.286
+Method:                 Least Squares   F-statistic:                     83.68
+Date:                Thu, 28 May 2026   Prob (F-statistic):               0.00
+Time:                        21:27:17   Log-Likelihood:                -10792.
+No. Observations:                5413   AIC:                         2.164e+04
+Df Residuals:                    5384   BIC:                         2.183e+04
+Df Model:                          28                                         
+Covariance Type:                  HC3                                         
+==============================================================================================
+                                 coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------
+Intercept                      2.7764      0.143     19.394      0.000       2.496       3.057
+C(repo)[T.ideavim]            -1.9487      0.119    -16.389      0.000      -2.182      -1.716
+C(repo)[T.koog]               -1.4670      0.099    -14.789      0.000      -1.661      -1.273
+C(repo)[T.kotlin]             -0.8821      0.135     -6.519      0.000      -1.147      -0.617
+C(repo)[T.kotlin-web-site]    -0.9583      0.109     -8.783      0.000      -1.172      -0.744
+C(repo)[T.kotlinconf-app]     -0.8578      0.131     -6.549      0.000      -1.115      -0.601
+C(repo)[T.ktor]               -0.5325      0.108     -4.916      0.000      -0.745      -0.320
+C(repo)[T.ring-ui]            -1.5017      0.103    -14.578      0.000      -1.704      -1.300
+C(repo)[T.xodus-dnq]          -3.1454      0.204    -15.428      0.000      -3.545      -2.746
+C(year_month)[T.2025-02]       0.0493      0.151      0.328      0.743      -0.246       0.345
+C(year_month)[T.2025-03]       0.1975      0.154      1.283      0.199      -0.104       0.499
+C(year_month)[T.2025-04]       0.6537      0.169      3.869      0.000       0.323       0.985
+C(year_month)[T.2025-05]       0.2451      0.155      1.577      0.115      -0.060       0.550
+C(year_month)[T.2025-06]       0.5674      0.144      3.927      0.000       0.284       0.851
+C(year_month)[T.2025-07]       0.5141      0.150      3.435      0.001       0.221       0.807
+C(year_month)[T.2025-08]       0.7887      0.160      4.933      0.000       0.475       1.102
+C(year_month)[T.2025-09]       1.1866      0.166      7.152      0.000       0.861       1.512
+C(year_month)[T.2025-10]       1.0876      0.167      6.502      0.000       0.760       1.415
+C(year_month)[T.2025-11]       1.2859      0.158      8.121      0.000       0.976       1.596
+C(year_month)[T.2025-12]       1.3591      0.170      7.986      0.000       1.026       1.693
+C(year_month)[T.2026-01]       1.1068      0.169      6.545      0.000       0.775       1.438
+C(year_month)[T.2026-02]       1.3204      0.163      8.115      0.000       1.001       1.639
+C(year_month)[T.2026-03]       0.7176      0.152      4.726      0.000       0.420       1.015
+C(year_month)[T.2026-04]       0.7262      0.155      4.697      0.000       0.423       1.029
+C(year_month)[T.2026-05]       0.2870      0.160      1.797      0.072      -0.026       0.600
+AI                             0.1143      0.161      0.711      0.477      -0.201       0.430
+log_patch_size                 0.1820      0.016     11.046      0.000       0.150       0.214
+log_num_commits                0.6983      0.074      9.410      0.000       0.553       0.844
+log_contributor_experience    -0.2669      0.020    -13.340      0.000      -0.306      -0.228
+==============================================================================
+Omnibus:                       67.198   Durbin-Watson:                   1.572
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               67.938
+Skew:                           0.261   Prob(JB):                     1.77e-15
+Kurtosis:                       2.829   Cond. No.                         117.
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
